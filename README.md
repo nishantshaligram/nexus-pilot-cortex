@@ -1,11 +1,13 @@
 # NexusPilot: Cortex 🧠⚡
 
+[![Verified by M8ven](https://m8ven.ai/badge/mcp/nishantshaligram/nexus-pilot-cortex)](https://m8ven.ai/mcp/nishantshaligram/nexus-pilot-cortex?s=readme)
+
 **Cognitive Telemetry, Memory Management & Context Compression Engine for Google Antigravity**  
 *Part of the NexusPilot Autonomous Agent Suite*
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-brightgreen.svg)](#)
-[![License](https://img.shields.io/badge/License-MIT-orange.svg)](#)
+[![License](https://img.shields.io/badge/License-Apache--2.0-yellow.svg)](#)
 [![Suite](https://img.shields.io/badge/Suite-NexusPilot-purple.svg)](#)
 
 ---
@@ -125,6 +127,19 @@ python tests/run_tests.py -v
 ```
 
 ---
+
+
+### Codex
+
+Add the MCP server to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.nexus-pilot-cortex]
+command = "npx"
+args = ["-y", "nexus-pilot-cortex", "serve"]
+```
+
+Then restart Codex and ask it to list the nexus-pilot-cortex tools to verify the connection.
 
 ## 🔧 Exposed MCP Tools
 
