@@ -43,11 +43,12 @@
     "autonomous-memory",
     "memory-management",
     "context-compression",
-    "context-compression",
     "prompt-caching",
     "claude-code",
     "cursor",
-    "windsurf"
+    "windsurf",
+    "codex",
+    "openai-codex"
   ],
   "author": "Nishant Shaligram <nishant.shaligram@gmail.com>",
   "license": "Apache-2.0",
@@ -57,5 +58,8 @@
   },
   "bugs": {
     "url": "https://github.com/nishantshaligram/nexus-pilot-cortex/issues"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
