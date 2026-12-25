@@ -4,6 +4,7 @@ Provides local-first multi-tier memory storage with zero external dependencies.
 """
 
 import sqlite3
+from contextlib import contextmanager
 import os
 import time
 from pathlib import Path
@@ -75,10 +76,21 @@ class MemoryDatabase:
             
         self._init_db()
 
-    def _get_connection(self) -> sqlite3.Connection:
+    @contextmanager
+    def _get_connection(self):
+        # sqlite3.Connection.__exit__ commits/rolls back but does not close;
+        # unclosed handles lock the DB file on Windows and break
+        # TemporaryDirectory cleanup in tests. Close explicitly.
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
     def _init_db(self):
         with self._get_connection() as conn:
