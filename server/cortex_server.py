@@ -31,6 +31,23 @@ telemetry_tracker = TelemetryTracker()
 memory_store = MemoryStore()
 context_aligner = CacheAndContextAligner()
 
+try:
+    from mcp.types import ToolAnnotations
+except ImportError:  # pragma: no cover - older SDKs
+    ToolAnnotations = None
+
+
+def _annotations(read_only, destructive, idempotent, open_world):
+    """Build MCP tool annotations when the SDK supports them."""
+    if ToolAnnotations is None:
+        return None
+    return ToolAnnotations(
+        readOnlyHint=read_only,
+        destructiveHint=destructive,
+        idempotentHint=idempotent,
+        openWorldHint=open_world,
+    )
+
 server = MCPServer("nexus-pilot-cortex")
 
 
@@ -38,7 +55,7 @@ server = MCPServer("nexus-pilot-cortex")
 # Pillar 1: Telemetry & Per-Response Badging Tools
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def render_telemetry_badge(
     input_tokens: int,
     cached_tokens: int,
@@ -63,7 +80,7 @@ def render_telemetry_badge(
     return render_badge(metrics, mode=mode)
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def record_turn_telemetry(
     input_tokens: int,
     cached_tokens: int,
@@ -85,7 +102,7 @@ def record_turn_telemetry(
     return metrics.to_dict()
 
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def get_telemetry_stats() -> dict:
     """
     Returns cumulative session telemetry statistics:
@@ -94,7 +111,7 @@ def get_telemetry_stats() -> dict:
     return telemetry_tracker.get_session_summary()
 
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def estimate_tokens(text: str) -> dict:
     """
     Estimates the number of tokens in a provided text string.
@@ -111,7 +128,7 @@ def estimate_tokens(text: str) -> dict:
 # Pillar 2: Autonomous Memory Management Tools (NexusMem autonomous persistence)
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def search_memories(
     query: str,
     workspace_uri: Optional[str] = None,
@@ -128,7 +145,7 @@ def search_memories(
     )
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def remember_fact(
     fact: str,
     subject: str = "general",
@@ -159,7 +176,7 @@ def remember_fact(
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, True, True, False))
 def forget_memory(memory_id: str) -> dict:
     """
     Removes a persistent memory by ID.
@@ -171,7 +188,7 @@ def forget_memory(memory_id: str) -> dict:
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def auto_extract_and_remember(
     text: str,
     scope: str = "workspace",
@@ -192,7 +209,7 @@ def auto_extract_and_remember(
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def get_memory_context_injection(
     query: str,
     workspace_uri: Optional[str] = None,
@@ -213,7 +230,7 @@ def get_memory_context_injection(
 # Pillar 3: Context & capacity Compressor Tools (Adaptive Context Compression)
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def compress_tool_output(
     raw_output: str,
     max_chars: int = 4000
@@ -230,7 +247,7 @@ def compress_tool_output(
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def check_context_budget(
     current_tokens: int,
     context_limit: int = 1_000_000
@@ -243,7 +260,7 @@ def check_context_budget(
     return aligner.check_budget(current_tokens)
 
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def check_cortex_health() -> dict:
     """
     Health check returning status of Telemetry, Memory, and Compressor engines.
