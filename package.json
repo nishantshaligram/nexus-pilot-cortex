@@ -1,6 +1,6 @@
 {
   "name": "nexus-pilot-cortex",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cognitive Telemetry, Persistent Memory Governor & Context Compression Engine for AI Coding Agents",
   "type": "module",
   "main": "./src/index.js",
