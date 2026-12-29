@@ -16,6 +16,11 @@ from telemetry import TelemetryTracker, render_badge, estimate_token_count, form
 from memory import MemoryStore, MemoryDatabase, extract_facts_from_text
 from compressor import compress_output, collapse_repeated_lines, fold_stack_traces, CacheAndContextAligner
 
+# Tool annotation/coverage contract tests (also runnable standalone);
+# imported here so this runner, which CI executes, runs them too.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_tool_coverage import TestToolCoverage  # noqa: F401
+
 
 class TestCortex(unittest.TestCase):
     def test_token_number_formatter(self):
