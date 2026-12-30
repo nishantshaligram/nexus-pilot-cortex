@@ -3,6 +3,10 @@
 [![Verified by M8ven](https://m8ven.ai/badge/mcp/nishantshaligram/nexus-pilot-cortex)](https://m8ven.ai/mcp/nishantshaligram/nexus-pilot-cortex?s=readme)
 [![Glama](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-cortex/badges/score.svg)](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-cortex)
 
+<p align="center">
+  <img src="assets/demo.gif" width="800" alt="NexusPilot Cortex demo: remembering a fact, recalling it next session, compressing context and checking budget" />
+</p>
+
 **Cognitive Telemetry, Memory Management & Context Compression Engine for Google Antigravity**  
 *Part of the NexusPilot Autonomous Agent Suite*
 
