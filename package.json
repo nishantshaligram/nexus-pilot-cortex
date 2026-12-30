@@ -1,6 +1,6 @@
 {
   "name": "nexus-pilot-cortex",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "mcpName": "io.github.nishantshaligram/nexus-pilot-cortex",
   "description": "Cognitive Telemetry, Persistent Memory Governor & Context Compression Engine for AI Coding Agents",
   "type": "module",
