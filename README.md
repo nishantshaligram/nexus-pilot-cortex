@@ -1,6 +1,7 @@
 # NexusPilot: Cortex 🧠⚡
 
 [![Verified by M8ven](https://m8ven.ai/badge/mcp/nishantshaligram/nexus-pilot-cortex)](https://m8ven.ai/mcp/nishantshaligram/nexus-pilot-cortex?s=readme)
+[![Glama](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-cortex/badges/score.svg)](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-cortex)
 
 **Cognitive Telemetry, Memory Management & Context Compression Engine for Google Antigravity**  
 *Part of the NexusPilot Autonomous Agent Suite*
