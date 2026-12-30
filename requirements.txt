@@ -1,4 +1,7 @@
-# Optional enhancements for NexusPilot Cortex
-# The core server operates with standard library Python (3.10+) with zero required external dependencies.
+# NexusPilot Cortex runtime dependencies (Python 3.10+).
+# Auto-installed into a cached virtualenv on first run unless
+# NEXUSPILOT_NO_AUTO_INSTALL=1 is set.
+mcp>=1.2.0
+# Optional enhancement: accurate token estimation (falls back to a
+# built-in heuristic when unavailable).
 tiktoken>=0.7.0
-pytest>=7.0.0
