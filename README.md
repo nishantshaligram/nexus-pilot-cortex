@@ -105,6 +105,8 @@ In any AI agent's configuration (`~/.claude.json`, `mcp.json`, etc.), you can in
 # Interactive multi-agent installer (Antigravity, Claude, Cursor, Windsurf)
 npx nexus-pilot-cortex install
 
+> **Python dependencies:** on first `serve` run, if the required Python packages are missing, NexusPilot automatically creates a cached virtualenv (per package + version, in your user cache directory) and installs `requirements.txt` into it — no manual `pip install` needed. Set `NEXUSPILOT_NO_AUTO_INSTALL=1` to disable, or `NEXUSPILOT_PYTHON` to use your own interpreter (never auto-provisioned).
+
 # Targeted agent installation
 npx nexus-pilot-cortex install --agent antigravity
 npx nexus-pilot-cortex install --agent claude
